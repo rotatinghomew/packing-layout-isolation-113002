@@ -2,6 +2,7 @@
 import hashlib
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -17,19 +18,13 @@ class LayoutInterfaceTest(unittest.TestCase):
             self.assertEqual(hashlib.sha256(material.read_bytes()).hexdigest(), release["sha256"])
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            program = root / "layout"
-            subprocess.run(
-                ["gcc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2",
-                 str(ROOT / "support/layout.c"), "-o", str(program)],
-                check=True, timeout=10,
-            )
             for mode in ("direct", "child"):
                 destination = root / mode
                 destination.mkdir()
                 material = ROOT / facts["materials"][0]["file"]
                 opts = ["15"] if mode == "child" else []
                 result = subprocess.run(
-                    [str(program), str(material), str(destination), *opts],
+                    [sys.executable, str(ROOT / "support/layout.py"), str(material), str(destination), *opts],
                     capture_output=True, check=True, timeout=4,
                 )
                 self.assertEqual(result.returncode, 0)
