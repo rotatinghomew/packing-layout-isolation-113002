@@ -1,0 +1,65 @@
+{
+  "materials": [
+    {
+      "vendor": "shared",
+      "name": "market-label",
+      "version": 1,
+      "file": "data/assets/market-label-1.txt",
+      "sha256": "3fd70a4ac9d518223d998f6113e08e11be16caa4c1891e22ac064758e34dc819"
+    },
+    {
+      "vendor": "shared",
+      "name": "market-label",
+      "version": 2,
+      "file": "data/assets/market-label-2.txt",
+      "sha256": "69380d1cea8f05bb4df7ab70cc6bc929aa554b3ab773c3e9f992bd519c821dba"
+    },
+    {
+      "vendor": "grower-b",
+      "name": "internal-prices",
+      "version": 1,
+      "file": "data/assets/internal-prices-1.txt",
+      "sha256": "944a4c73d403bf7452b9b5ba073b0cc4751b3366010ba117f961aa681ff9e52e"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "work-001",
+      "revision": 1,
+      "vendor": "grower-a",
+      "slot": "printer-7",
+      "asset": "market-label",
+      "asset_version": 1,
+      "retained": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "work-002",
+      "revision": 1,
+      "vendor": "grower-b",
+      "slot": "printer-8",
+      "asset": "market-label",
+      "asset_version": 2,
+      "retained": []
+    },
+    {
+      "id": "work-001",
+      "revision": 2,
+      "vendor": "grower-a",
+      "slot": "printer-7",
+      "asset": "market-label",
+      "asset_version": 2,
+      "retained": [
+        "receipt"
+      ]
+    }
+  ],
+  "revocations": [
+    {
+      "asset": "market-label",
+      "version": 1,
+      "at": "2031-03-15T15:35:00Z"
+    }
+  ]
+}
