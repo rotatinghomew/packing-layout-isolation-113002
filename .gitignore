@@ -10,3 +10,7 @@ coverage/
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# 工位私有工作根（素材 blob、attempt、交付、状态日志）
+/run
+/run-*

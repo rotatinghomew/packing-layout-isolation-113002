@@ -22,6 +22,24 @@
       "sha256": "944a4c73d403bf7452b9b5ba073b0cc4751b3366010ba117f961aa681ff9e52e"
     }
   ],
+  "programs": [
+    {
+      "vendor": "grower-a",
+      "program": "support/layout.py",
+      "interpreter": ["python3"],
+      "delay_argument": true,
+      "output_group": ["preview.txt", "label.txt"],
+      "internal_files": ["layout.log"]
+    },
+    {
+      "vendor": "grower-b",
+      "program": "support/layout.py",
+      "interpreter": ["python3"],
+      "delay_argument": true,
+      "output_group": ["preview.txt", "label.txt"],
+      "internal_files": ["layout.log"]
+    }
+  ],
   "tickets": [
     {
       "id": "work-001",
